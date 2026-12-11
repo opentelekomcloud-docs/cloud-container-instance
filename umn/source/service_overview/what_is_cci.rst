@@ -12,6 +12,10 @@ Cloud Container Instance (CCI) is a serverless container engine that allows you 
 
 Traditionally, to run containerized workloads, you need to create a server cluster first. In the serverless model, a cloud provider runs servers and dynamically allocates resources so that you can build and run applications without having to worry about server statuses. This model helps you improve development efficiency and reduce IT costs.
 
+.. note::
+
+   CCI is in the beta phase. To use the service, contact customer service.
+
 The serverless architecture of CCI allows you to deploy and run containerized workloads via the console or API.
 
 
