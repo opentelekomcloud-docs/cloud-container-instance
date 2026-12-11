@@ -1,44 +1,48 @@
-:original_name: cci_03_0006.html
+:original_name: cci_03_1006.html
 
-.. _cci_03_0006:
+.. _cci_03_1006:
 
 Related Services
 ================
 
-CCI needs to be interconnected with the following cloud services. It requires permissions to access these cloud services.
+CCI needs to be interconnected with other cloud services and requires permissions to access these cloud services.
 
--  **SWR**
+-  **SoftWare Repository for Container (SWR)**
 
-   SoftWare Repository for Container (SWR) provides easy, secure, and reliable management of container images throughout their lifecycles, facilitating quick deployment of containerized services.
+   SWR provides easy, secure, and reliable management of container images throughout their lifecycles, facilitating quick deployment of containerized services.
 
    You can create workloads using SWR images.
 
--  **VPC**
+-  **Virtual Private Cloud (VPC)**
 
-   Virtual Private Cloud (VPC) allows you to isolate online resources with virtual private networks. You can configure the CIDR block, subnets, and security groups, assign EIPs, and allocate bandwidth for a VPC.
+   VPC allows you to isolate online resources with virtual private networks. You can configure a CIDR block for a VPC, create subnets in a VPC, and configure security groups, assign EIPs, and allocate bandwidth for instances in a VPC.
 
-   When creating a namespace, you must associate it with a VPC. All containers to be created in the namespace will run in the VPC.
+   When creating a namespace, you must associate it with a VPC. All containers to be created in the namespace will run in this VPC.
 
--  **ELB**
+-  **Elastic Load Balance (ELB)**
 
-   Elastic Load Balance (ELB) automatically distributes access traffic to multiple Elastic Cloud Servers (ECSs) to balance the loads. It enhances an application's fault tolerance level and capabilities of providing service externally.
+   ELB automatically distributes incoming traffic to multiple backend servers to balance the loads. It enhances an application's fault tolerance and capabilities of providing services externally.
 
-   You can access a container workload from an external network through an elastic load balancer.
+   An elastic load balancer allows access to containers from an external network.
 
--  **AOM**
+-  **Application Operations Management (AOM)**
 
-   Application Operations Management (AOM) is a one-stop platform for O&M personnel to monitor application and resource operating statuses in real time. By analyzing dozens of metrics, alarms, and logs, you can quickly locate root causes to ensure services run normally.
+   AOM is a one-stop platform for O&M personnel to monitor application and resource operating statuses in real time. By analyzing dozens of metrics, alarms, and logs, you can quickly locate root causes to ensure services run normally.
 
-   AOM collects the .log files of containers from CCI to facilitate log query and viewing. In addition, AOM provides resource monitoring to enable CCI to automatically scale resources.
+   AOM collects basic metrics of containers running in CCI, facilitating resource monitoring.
 
--  **ECS**
+-  **Scalable File Service Turbo (SFS Turbo)**
 
-   Elastic Cloud Server (ECS) allows you to create cloud servers that provide scalable, on-demand computing resources for secure, flexible, and efficient applications.
+   SFS Turbo provides high-performance file storage (NAS) that can be scalable to 320 TB. It can provide high availability and durability for workloads dealing with massive small files and applications that require low latency and high IOPS.
 
-   CCI imports data to SFS through ECS for container services to use.
+   You can mount file systems to containers for persistent storage when creating workloads.
 
--  **NAT Gateway**
+-  **Log Tank Service (LTS)**
 
-   NAT Gateway provides source network address translation (SNAT), which translates private IP addresses to public IP addresses by binding an elastic IP address (EIP) to the gateway.
+   LTS is a log platform that features high performance, cost effectiveness, rich functions, and high availability. It provides multiple modes to ingest massive logs to LTS. It is integrated with log search, SQL analysis, and log processing engines.
 
-   You can use NAT Gateway to set SNAT rules to allow containers in a VPC to access the Internet.
+   LTS helps collect container logs and dumps log files so that you can view and search for logs later.
+
+-  **Cloud Trace Service (CTS)**
+
+   CTS records operations on your cloud resources, allowing you to query, audit, and backtrack resource operation requests initiated from the management console or open APIs as well as responses to those requests.
