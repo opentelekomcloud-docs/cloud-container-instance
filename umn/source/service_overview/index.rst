@@ -5,24 +5,24 @@
 Service Overview
 ================
 
--  :ref:`Overview <cci_03_0001>`
--  :ref:`Advantages <cci_03_0003>`
--  :ref:`Application Scenarios <cci_03_0004>`
--  :ref:`Basic Concepts <cci_03_0005>`
--  :ref:`Permissions Management <cci_03_0008>`
--  :ref:`Constraints <cci_03_0007>`
--  :ref:`Region and AZ <cci_03_0010>`
--  :ref:`Related Services <cci_03_0006>`
+-  :ref:`What Is CCI? <cci_03_1001>`
+-  :ref:`CCI Advantages <cci_03_1003>`
+-  :ref:`Application Scenarios <cci_03_1004>`
+-  :ref:`Permissions Management <cci_03_1008>`
+-  :ref:`Notes and Constraints <cci_03_1007>`
+-  :ref:`Basic Concepts <cci_03_1005>`
+-  :ref:`Related Services <cci_03_1006>`
+-  :ref:`Region and AZ <cci_03_1010>`
 
 .. toctree::
    :maxdepth: 1
    :hidden: 
 
-   overview
-   advantages
+   what_is_cci
+   cci_advantages
    application_scenarios
-   basic_concepts
    permissions_management
-   constraints
-   region_and_az
+   notes_and_constraints
+   basic_concepts
    related_services
+   region_and_az

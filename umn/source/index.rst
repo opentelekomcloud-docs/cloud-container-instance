@@ -6,8 +6,8 @@ Cloud Container Instance - User Guide
    :maxdepth: 1
 
    service_overview/index
-   environment_configuration
-   container_group/index
-   configuration_center/index
-   namespaces/index
+   getting_started/index
+   user_guide/index
+   best_practices/index
+   faqs/index
    change_history

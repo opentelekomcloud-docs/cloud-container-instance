@@ -1,6 +1,6 @@
-:original_name: cci_03_0008.html
+:original_name: cci_03_1008.html
 
-.. _cci_03_0008:
+.. _cci_03_1008:
 
 Permissions Management
 ======================
@@ -11,8 +11,6 @@ With IAM, you can use your account to create IAM users, and assign permissions t
 
 If your account does not require individual IAM users for permissions management, skip this section.
 
-IAM can be used free of charge. You only pay for the resources in your account.
-
 CCI Permissions
 ---------------
 
@@ -22,37 +20,37 @@ CCI is a project-level service deployed and accessed in specific regions. To ass
 
 You can grant users permissions by using roles and policies.
 
--  Roles: A type of coarse-grained authorization mechanism that defines permissions related to user responsibilities. This mechanism provides only a limited number of service-level roles for authorization. When using roles to assign permissions, you need to also assign other roles on which the permissions depend to take effect. However, roles are not an ideal choice for fine-grained authorization and secure access control.
--  Policies: A type of fine-grained authorization mechanism that defines permissions required to perform operations on specific cloud resources under certain conditions. This mechanism allows for more flexible policy-based authorization, meeting requirements for secure access control. For example, you can grant CCI users only the permissions for managing a certain type of CCI resources. Most policies define permissions based on APIs. For the API actions supported by CCI, see "Permissions Policies and Supported Actions" in the *CCI API Reference*.
+-  Roles: A type of coarse-grained authorization mechanism that defines permissions related to user responsibilities. This mechanism provides only a limited number of service-level roles for authorization. Cloud services depend on each other. When using roles to assign permissions, you also need to assign dependent roles. However, roles are not an ideal choice for fine-grained authorization and secure access control.
+-  Policies: A type of fine-grained authorization mechanism that defines permissions required to perform operations on specific cloud resources under certain conditions. This mechanism allows for more flexible policy-based authorization, meeting requirements for least privilege access. For example, you can grant IAM users only the permissions for managing a certain type of CCI resources. Most policies define permissions based on APIs.
 
-:ref:`Table 1 <cci_03_0008__table1409182914134>` lists all the system-defined roles and policies supported by CCI.
+:ref:`Table 1 <cci_03_1008__table1409182914134>` lists all the system-defined roles and policies supported by CCI. System-defined policies in role- or policy-based authorization are not interoperable with those in identity policy-based authorization.
 
-.. _cci_03_0008__table1409182914134:
+.. _cci_03_1008__table1409182914134:
 
 .. table:: **Table 1** System-defined roles and policies supported by CCI
 
-   +----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
-   | Role/Policy Name     | Description                                                                                                                                                                                                         | Type                  |
-   +======================+=====================================================================================================================================================================================================================+=======================+
-   | CCI FullAccess       | Full permissions for CCI. Users granted these permissions can create, delete, query, and update all CCI resources.                                                                                                  | System-defined policy |
-   +----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
-   | CCI ReadOnlyAccess   | Read-only permissions for CCI. Users granted these permissions can only view CCI resources.                                                                                                                         | System-defined policy |
-   +----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
-   | CCI CommonOperations | Common user permissions for CCI. Users granted these permissions can perform all operations except creating, deleting, and modifying role-based access control (RBAC) policies, networks, and namespaced resources. | System-defined policy |
-   +----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
-   | CCI Administrator    | Administrator permissions for CCI. Users granted these permissions can create, delete, query, and update all CCI resources.                                                                                         | System-defined role   |
-   +----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
+   +----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
+   | Role/Policy Name     | Description                                                                                                                                                                 | Type                  |
+   +======================+=============================================================================================================================================================================+=======================+
+   | CCI FullAccess       | Full permissions for CCI. Users granted these permissions can create, delete, query, and update all CCI resources.                                                          | System-defined policy |
+   +----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
+   | CCI ReadOnlyAccess   | Read-only permissions for CCI. Users granted these permissions can only view CCI resources.                                                                                 | System-defined policy |
+   +----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
+   | CCI CommonOperations | Common user permissions for CCI. Users granted these permissions can perform all operations except creating, deleting, and modifying networks, and resources in namespaces. | System-defined policy |
+   +----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
+   | CCI Administrator    | Administrator permissions for CCI. Users granted these permissions can create, delete, query, and update all CCI resources.                                                 | System-defined role   |
+   +----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------+
 
-:ref:`Table 2 <cci_03_0008__table65762630>` lists the permissions granted by a CCI FullAccess policy.
+:ref:`Table 2 <cci_03_1008__table65762630>` lists the permissions granted by a CCI FullAccess policy.
 
-.. _cci_03_0008__table65762630:
+.. _cci_03_1008__table65762630:
 
 .. table:: **Table 2** Permissions granted by a CCI FullAccess policy
 
    +--------------+---------------------------------------------------------------------+
    | Action       | Description                                                         |
    +==============+=====================================================================+
-   | cci:``*``:\* | Perform all operations on Cloud Container Instance (CCI).           |
+   | cci:``*``:\* | Perform all operations on CCI.                                      |
    +--------------+---------------------------------------------------------------------+
    | vpc:``*``:\* | Perform all operations on Virtual Private Cloud (VPC).              |
    +--------------+---------------------------------------------------------------------+
@@ -60,246 +58,468 @@ You can grant users permissions by using roles and policies.
    +--------------+---------------------------------------------------------------------+
    | sfs:``*``:\* | Perform all operations on Scalable File Service (SFS).              |
    +--------------+---------------------------------------------------------------------+
+   | obs:``*``:\* | Perform all operations on Object Storage Service (OBS).             |
+   +--------------+---------------------------------------------------------------------+
    | evs:``*``:\* | Perform all operations on Elastic Volume Service (EVS).             |
    +--------------+---------------------------------------------------------------------+
    | aom:``*``:\* | Perform all operations on Application Operations Management (AOM).  |
    +--------------+---------------------------------------------------------------------+
    | apm:``*``:\* | Perform all operations on Application Performance Management (APM). |
    +--------------+---------------------------------------------------------------------+
-   | swr:``*``:\* | Perform all operations on Software Repository for Container (SWR).  |
+   | swr:``*``:\* | Perform all operations on SoftWare Repository for Container (SWR).  |
    +--------------+---------------------------------------------------------------------+
    | nat:``*``:\* | Perform all operations on NAT Gateway.                              |
    +--------------+---------------------------------------------------------------------+
    | kms:cmk:\*   | Perform all operations on Key Management Service (KMS).             |
    +--------------+---------------------------------------------------------------------+
 
-:ref:`Table 3 <cci_03_0008__table11562191511348>` lists the permissions granted by a CCI ReadOnlyAccess policy.
+:ref:`Table 3 <cci_03_1008__table11562191511348>` lists the permissions granted by a CCI ReadOnlyAccess policy.
 
-.. _cci_03_0008__table11562191511348:
+.. _cci_03_1008__table11562191511348:
 
 .. table:: **Table 3** Permissions granted by a CCI ReadOnlyAccess policy
 
-   =============== =============================================
+   =============== ==============================================
    Action          Description
-   =============== =============================================
-   cci:``*``:get   View details about all CCI resources.
+   =============== ==============================================
+   cci:``*``:get   Query details about all CCI resources.
    cci:``*``:list  List all CCI resources.
-   vpc:``*``:get   View details about all VPC resources.
+   vpc:``*``:get   Query details about all VPC resources.
    vpc:``*``:list  List all VPC resources.
-   ecs:``*``:get   View details about all ECS resources.
+   ecs:``*``:get   Query details about all ECS resources.
    ecs:``*``:list  List all ECS resources.
-   elb:``*``:get   View details about all ELB resources.
+   elb:``*``:get   Query details about all ELB resources.
    elb:``*``:list  List all ELB resources.
-   sfs:``*``:get\* View details about all SFS resources.
+   sfs:``*``:get\* Query details about all SFS resources.
    sfs:``*``:list  List all SFS resources.
-   evs:``*``:get\* View details about all EVS resources.
+   obs:``*``:get\* Query details about all OBS resources.
+   obs:``*``:list  List all OBS resources.
+   evs:``*``:get\* Query details about all EVS resources.
    evs:``*``:list  List all EVS resources.
-   aom:``*``:get   View details about all AOM resources.
+   aom:``*``:get   Query details about all AOM resources.
    aom:``*``:list  List all AOM resources.
-   amp:``*``:get   View details about all APM resources.
+   amp:``*``:get   Query details about all APM resources.
    apm:``*``:list  List all APM resources.
-   swr:``*``:get   View details about all SWR resources.
+   swr:``*``:get   Query details about all SWR resources.
    swr:``*``:list  List all SWR resources.
-   nat:``*``:get   View details about all NAT Gateway resources.
+   nat:``*``:get   Query details about all NAT Gateway resources.
    nat:``*``:list  List all NAT Gateway resources.
    kms:cmk:get     Query key information.
    kms:cmk:list    List all keys.
-   =============== =============================================
+   =============== ==============================================
 
-:ref:`Table 4 <cci_03_0008__table16111512108>` lists the permissions granted by a CCI CommonOperations policy.
+:ref:`Table 4 <cci_03_1008__table16111512108>` lists the permissions granted by a CCI CommonOperations policy.
 
-.. _cci_03_0008__table16111512108:
+.. _cci_03_1008__table16111512108:
 
 .. table:: **Table 4** Permissions granted by a CCI CommonOperations policy
 
-   +-----------------------------+-------------------------------------------------+
-   | Action                      | Description                                     |
-   +=============================+=================================================+
-   | cci:rbac:get                | Query RBAC policy details.                      |
-   +-----------------------------+-------------------------------------------------+
-   | cci:rbac:list               | List all RBAC policies.                         |
-   +-----------------------------+-------------------------------------------------+
-   | cci:namespace:get           | Query namespace details.                        |
-   +-----------------------------+-------------------------------------------------+
-   | cci:namespace:list          | List all namespaces.                            |
-   +-----------------------------+-------------------------------------------------+
-   | cci:network:get             | Query network details.                          |
-   +-----------------------------+-------------------------------------------------+
-   | cci:network:list            | List all networks.                              |
-   +-----------------------------+-------------------------------------------------+
-   | cci:namespaceSubResource:\* | Perform all operations on namespaced resources. |
-   +-----------------------------+-------------------------------------------------+
-   | cci:addonTemplate:\*        | Perform all operations on add-on templates.     |
-   +-----------------------------+-------------------------------------------------+
-   | cci:addonInstance:\*        | Perform all operations on add-on pods.          |
-   +-----------------------------+-------------------------------------------------+
-   | vpc:``*``:\*                | Perform all operations on VPC.                  |
-   +-----------------------------+-------------------------------------------------+
-   | elb:``*``:\*                | Perform all operations on ELB.                  |
-   +-----------------------------+-------------------------------------------------+
-   | aom:``*``:\*                | Perform all operations on AOM.                  |
-   +-----------------------------+-------------------------------------------------+
-   | apm:``*``:\*                | Perform all operations on APM.                  |
-   +-----------------------------+-------------------------------------------------+
-   | swr:``*``:\*                | Perform all operations on SWR.                  |
-   +-----------------------------+-------------------------------------------------+
-   | nat:``*``:\*                | Perform all operations on NAT Gateway.          |
-   +-----------------------------+-------------------------------------------------+
-   | kms:cmk:\*                  | Perform all operations on KMS.                  |
-   +-----------------------------+-------------------------------------------------+
+   +-----------------------------+----------------------------------------------------+
+   | Action                      | Description                                        |
+   +=============================+====================================================+
+   | cci:namespace:get           | Query namespace details.                           |
+   +-----------------------------+----------------------------------------------------+
+   | cci:namespace:list          | List all namespaces.                               |
+   +-----------------------------+----------------------------------------------------+
+   | cci:network:get             | Query network details.                             |
+   +-----------------------------+----------------------------------------------------+
+   | cci:network:list            | List networks.                                     |
+   +-----------------------------+----------------------------------------------------+
+   | cci:namespaceSubResource:\* | Perform all operations on resources in namespaces. |
+   +-----------------------------+----------------------------------------------------+
+   | cci:addonTemplate:\*        | Perform all operations on add-on templates.        |
+   +-----------------------------+----------------------------------------------------+
+   | cci:addonInstance:\*        | Perform all operations on add-on pods.             |
+   +-----------------------------+----------------------------------------------------+
+   | vpc:``*``:\*                | Perform all operations on VPC.                     |
+   +-----------------------------+----------------------------------------------------+
+   | elb:``*``:\*                | Perform all operations on ELB.                     |
+   +-----------------------------+----------------------------------------------------+
+   | sfs:``*``:\*                | Perform all operations on SFS.                     |
+   +-----------------------------+----------------------------------------------------+
+   | obs:``*``:\*                | Perform all operations on OBS.                     |
+   +-----------------------------+----------------------------------------------------+
+   | evs:``*``:\*                | Perform all operations on EVS.                     |
+   +-----------------------------+----------------------------------------------------+
+   | aom:``*``:\*                | Perform all operations on AOM.                     |
+   +-----------------------------+----------------------------------------------------+
+   | apm:``*``:\*                | Perform all operations on APM.                     |
+   +-----------------------------+----------------------------------------------------+
+   | swr:``*``:\*                | Perform all operations on SWR.                     |
+   +-----------------------------+----------------------------------------------------+
+   | nat:``*``:\*                | Perform all operations on NAT Gateway.             |
+   +-----------------------------+----------------------------------------------------+
+   | kms:cmk:\*                  | Perform all operations on KMS.                     |
+   +-----------------------------+----------------------------------------------------+
 
-:ref:`Table 5 <cci_03_0008__table869620272203>` lists the actions associated with CCI fine-grained policies.
+:ref:`Table 5 <cci_03_1008__en-us_topic_0000001728689217_table126113571055>` lists the common operations supported by system-defined permissions for CCI.
 
-.. _cci_03_0008__table869620272203:
+.. _cci_03_1008__en-us_topic_0000001728689217_table126113571055:
 
-.. table:: **Table 5** Actions associated with CCI fine-grained policies
+.. table:: **Table 5** Common operations supported by system-defined permissions
 
-   +---------------------------------+--------------------------------------------+
-   | Action                          | Description                                |
-   +=================================+============================================+
-   | CCI:rbac:get                    | Query RBAC details.                        |
-   +---------------------------------+--------------------------------------------+
-   | CCI:rbac:list                   | List all RBAC policies.                    |
-   +---------------------------------+--------------------------------------------+
-   | CCI:rbac:update                 | Update RBAC policies.                      |
-   +---------------------------------+--------------------------------------------+
-   | CCI:rbac:delete                 | Delete RBAC policies.                      |
-   +---------------------------------+--------------------------------------------+
-   | CCI:rbac:create                 | Create RBAC policies.                      |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespaceSubResource:Create | Create resources in namespaces.            |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespaceSubResource:List   | List all resources.                        |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespaceSubResource:Get    | Query resources.                           |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespaceSubResource:Delete | Delete resources.                          |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespaceSubResource:Update | Update resources.                          |
-   +---------------------------------+--------------------------------------------+
-   | CCI:network:update              | Update networks.                           |
-   +---------------------------------+--------------------------------------------+
-   | CCI:network:create              | Create networks.                           |
-   +---------------------------------+--------------------------------------------+
-   | CCI:network:delete              | Delete networks.                           |
-   +---------------------------------+--------------------------------------------+
-   | CCI:network:list                | List all networks.                         |
-   +---------------------------------+--------------------------------------------+
-   | CCI:network:get                 | Query network details.                     |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonInstance:create        | Create add-on instances.                   |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonInstance:update        | Update add-on instances.                   |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonInstance:delete        | Delete add-on instances.                   |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonInstance:get           | Query add-on instance details.             |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonInstance:list          | List all add-on instances.                 |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonTemplate:list          | List all add-on templates.                 |
-   +---------------------------------+--------------------------------------------+
-   | CCI:addonTemplate:get           | Query add-on template details.             |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespace:get               | Query details about a specified namespace. |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespace:update            | Update namespaces.                         |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespace:create            | Create namespaces.                         |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespace:list              | List all namespaces.                       |
-   +---------------------------------+--------------------------------------------+
-   | CCI:namespace:delete            | Delete namespaces.                         |
-   +---------------------------------+--------------------------------------------+
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Operation                       | CCIFullAccess | CCIReadOnlyAccess | CCI CommonOperations |
+   +=================================+===============+===================+======================+
+   | Creating a namespace            | Y             | x                 | x                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a namespace            | Y             | x                 | x                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing namespaces              | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying namespace details      | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a network              | Y             | x                 | x                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting networks               | Y             | x                 | x                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing networks                | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying network details        | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a network              | Y             | x                 | x                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a pod                  | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting pods                   | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing pods                    | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying pod details            | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a pod                  | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Running commands in a pod       | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying pod logs               | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a ConfigMap            | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a ConfigMap            | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing ConfigMaps              | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying ConfigMap details      | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a ConfigMap            | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a secret               | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a secret               | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing secrets                 | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying secret details         | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a secret               | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a Service              | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a Service              | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing Services                | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying Service details        | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a Service              | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a Deployment           | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a Deployment           | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing Deployments             | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying Deployment details     | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a Deployment           | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating an HPA policy          | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting an HPA policy          | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing HPA policies            | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying HPA policy details     | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating an HPA policy          | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a PV                   | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a PV                   | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing PVs                     | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying PV details             | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a PV                   | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating a PVC                  | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting a PVC                  | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing PVCs                    | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying PVC details            | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Updating a PVC                  | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing storage classes         | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Creating an image snapshot      | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Deleting an image snapshot      | Y             | x                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Listing image snapshots         | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
+   | Querying image snapshot details | Y             | Y                 | Y                    |
+   +---------------------------------+---------------+-------------------+----------------------+
 
-:ref:`Table 6 <cci_03_0008__table126113571055>` lists the common operations supported by each system-defined policy or role of CCI. Select the policies or roles as required.
+CCI supports authorization with identity policies. :ref:`Table 6 <cci_03_1008__en-us_topic_0000001728689217_table25652039101120>` lists all system-defined identity policies for CCI with identity policy-based authorization. System-defined policies in identity policy-based authorization are not interoperable with those in role- or policy-based authorization.
 
-.. _cci_03_0008__table126113571055:
+.. _cci_03_1008__en-us_topic_0000001728689217_table25652039101120:
 
-.. table:: **Table 6** Common operations supported by each system-defined policy or role of CCI
+.. table:: **Table 6** System-defined identity policies for CCI
 
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Operation                                    | CCI FullAccess | CCI ReadOnlyAccess | CCI CommonOperations |
-   +==============================================+================+====================+======================+
-   | Creating Deployments                         | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting Deployments                         | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing Deployments                          | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Upgrading workloads                          | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Scaling workloads                            | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting pods                                | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing pods                                 | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Creating jobs                                | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting jobs                                | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing jobs                                 | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Creating cron jobs                           | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting cron jobs                           | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing cron jobs                            | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing the resource usage                   | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Adding EVS volumes                           | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting EVS volumes                         | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing EVS volumes                          | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Creating ConfigMaps                          | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting ConfigMaps                          | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing ConfigMaps                           | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Creating secrets                             | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting secrets                             | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing secrets                              | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Adding SSL certificates                      | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting SSL certificates                    | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing SSL certificates                     | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Adding log storage                           | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing logs                                 | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Installing add-ons                           | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting add-ons                             | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing add-ons                              | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Viewing permissions                          | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Granting permissions                         | Y              | x                  | x                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting permissions                         | Y              | x                  | x                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Querying details about a specified namespace | Y              | x                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Creating namespaces                          | Y              | x                  | x                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting namespaces                          | Y              | x                  | x                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Creating networks                            | Y              | x                  | x                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Deleting networks                            | Y              | x                  | x                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Listing all networks                         | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
-   | Querying network details                     | Y              | Y                  | Y                    |
-   +----------------------------------------------+----------------+--------------------+----------------------+
+   +----------------------+-------------------------------+--------------------------------+
+   | Identity Policy Name | Description                   | Type                           |
+   +======================+===============================+================================+
+   | CCIFullAccessPolicy  | Full permissions for CCI      | System-defined identity policy |
+   +----------------------+-------------------------------+--------------------------------+
+   | CCIReadOnlyPolicy    | Read-only permissions for CCI | System-defined identity policy |
+   +----------------------+-------------------------------+--------------------------------+
+
+The following table lists the permissions of the CCIFullAccessPolicy identity policy.
+
+.. table:: **Table 7** Permissions assigned by CCIFullAccessPolicy
+
+   +-------------------------------+------------------------------------------------------------------+
+   | Action                        | Description                                                      |
+   +===============================+==================================================================+
+   | cci:``*``:\*                  | Perform all operations on CCI.                                   |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:subnets:create            | Create a VPC subnet.                                             |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:subnets:get               | Query VPC subnet details.                                        |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:subnets:update            | Update a VPC subnet.                                             |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:subnets:delete            | Delete a VPC subnet.                                             |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:create               | Create a VPC.                                                    |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:get                  | Query VPC details.                                               |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:list                 | List VPCs.                                                       |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:update               | Update a VPC.                                                    |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:delete               | Delete a VPC.                                                    |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:ports:get                 | Query VPC port details.                                          |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:ports:list                | List VPC ports.                                                  |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:quotas:list               | List VPC resource quotas.                                        |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:securityGroups:get        | Query security group details.                                    |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:securityGroupRules:get    | Query security group rule details.                               |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:namespace:list\*          | (SWR Shared Edition) List organizations.                         |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:namespace:get\*           | (SWR Shared Edition) Query organization permissions and details. |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:repo:list\*               | (SWR Shared Edition) List all image resources.                   |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:repo:get\*                | (SWR Shared Edition) Query details about all image resources.    |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:repo:download             | (SWR Shared Edition) Download images.                            |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr::listQuotas               | (SWR Shared Edition) List quotas.                                |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr::getDomainOverview        | (SWR Shared Edition) Query the tenant resource overview.         |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr::getDomainResourceReports | (SWR Shared Edition) Query tenant resource statistics.           |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:instance:get\*            | Query details about all SWR instance resources.                  |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:instance:list\*           | List all SWR instance resources.                                 |
+   +-------------------------------+------------------------------------------------------------------+
+
+.. table:: **Table 8** Permissions assigned by CCIReadOnlyPolicy
+
+   +-------------------------------+------------------------------------------------------------------+
+   | Action                        | Description                                                      |
+   +===============================+==================================================================+
+   | cci:``*``:get\*               | Query details about all CCI resources.                           |
+   +-------------------------------+------------------------------------------------------------------+
+   | cci:``*``:list\*              | List all CCI resources.                                          |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:subnets:get               | Query VPC subnet details.                                        |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:get                  | Query VPC details.                                               |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:vpcs:list                 | List VPCs.                                                       |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:ports:get                 | Query VPC port details.                                          |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:ports:list                | List VPC ports.                                                  |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:quotas:list               | Query VPC resource quotas.                                       |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:securityGroups:get        | Query security group details.                                    |
+   +-------------------------------+------------------------------------------------------------------+
+   | vpc:securityGroupRules:get    | Query security group rule details.                               |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:namespace:list\*          | (SWR Shared Edition) List organizations.                         |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:namespace:get\*           | (SWR Shared Edition) Query organization permissions and details. |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:repo:list\*               | (SWR Shared Edition) List all image resources.                   |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:repo:get\*                | (SWR Shared Edition) Query details about all image resources.    |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:repo:download             | (SWR Shared Edition) Download images.                            |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr::listQuotas               | (SWR Shared Edition) Query quotas.                               |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr::getDomainOverview        | (SWR Shared Edition) Query the tenant resource overview.         |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr::getDomainResourceReports | (SWR Shared Edition) Query tenant resource statistics.           |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:instance:get\*            | Query details about all SWR instance resources.                  |
+   +-------------------------------+------------------------------------------------------------------+
+   | swr:instance:list\*           | List all SWR instance resources.                                 |
+   +-------------------------------+------------------------------------------------------------------+
+
+:ref:`Table 9 <cci_03_1008__en-us_topic_0000001728689217_table753219213146>` lists the common operations supported by system-defined identity policies for CCI.
+
+.. _cci_03_1008__en-us_topic_0000001728689217_table753219213146:
+
+.. table:: **Table 9** Common operations supported by system-defined identity policies
+
+   =============================== =================== =================
+   Operation                       CCIFullAccessPolicy CCIReadOnlyPolicy
+   =============================== =================== =================
+   Creating a namespace            Y                   x
+   Deleting a namespace            Y                   x
+   Listing namespaces              Y                   Y
+   Querying namespace details      Y                   Y
+   Creating a network              Y                   x
+   Deleting a network              Y                   x
+   Listing networks                Y                   Y
+   Querying network details        Y                   Y
+   Updating a network              Y                   x
+   Creating a pod                  Y                   x
+   Deleting a pod                  Y                   x
+   Listing pods                    Y                   Y
+   Querying pod details            Y                   Y
+   Updating a pod                  Y                   x
+   Running commands in a pod       Y                   x
+   Querying pod logs               Y                   x
+   Creating a ConfigMap            Y                   x
+   Deleting a ConfigMap            Y                   x
+   Listing ConfigMaps              Y                   Y
+   Querying ConfigMap details      Y                   Y
+   Updating a ConfigMap            Y                   x
+   Creating a secret               Y                   x
+   Deleting a secret               Y                   x
+   Listing secrets                 Y                   Y
+   Querying secret details         Y                   Y
+   Updating a secret               Y                   x
+   Creating a Service              Y                   x
+   Deleting a Service              Y                   x
+   Listing Services                Y                   Y
+   Querying Service details        Y                   Y
+   Updating a Service              Y                   x
+   Creating a Deployment           Y                   x
+   Deleting a Deployment           Y                   x
+   Listing Deployments             Y                   Y
+   Querying Deployment details     Y                   Y
+   Updating a Deployment           Y                   x
+   Creating an HPA policy          Y                   x
+   Deleting an HPA policy          Y                   x
+   Listing HPA policies            Y                   Y
+   Querying HPA policy details     Y                   Y
+   Updating an HPA policy          Y                   x
+   Creating a PV                   Y                   x
+   Deleting a PV                   Y                   x
+   Listing PVs                     Y                   Y
+   Querying PV details             Y                   Y
+   Updating a PV                   Y                   x
+   Creating a PVC                  Y                   x
+   Deleting a PVC                  Y                   x
+   Listing PVCs                    Y                   Y
+   Querying PVC details            Y                   Y
+   Updating a PVC                  Y                   x
+   Listing storage classes         Y                   Y
+   Creating an image snapshot      Y                   x
+   Deleting an image snapshot      Y                   x
+   Listing image snapshots         Y                   Y
+   Querying image snapshot details Y                   Y
+   =============================== =================== =================
+
+The following table lists the actions associated with CCI fine-grained policies.
+
+.. table:: **Table 10** Actions associated with CCI fine-grained policies
+
+   ================================== =============================
+   Action                             Description
+   ================================== =============================
+   cci:namespace:create               Create a namespace.
+   cci:namespace:delete               Delete a namespace.
+   cci:namespace:list                 List namespaces.
+   cci:namespace:get                  Query namespace details.
+   cci:network:create                 Create a network.
+   cci:network:delete                 Delete a network.
+   cci:network:list                   List networks.
+   cci:network:get                    Query network details.
+   cci:network:update                 Update a network.
+   cci:pod:create                     Create a pod.
+   cci:pod:delete                     Delete a pod.
+   cci:pod:list                       List pods.
+   cci:pod:get                        Query pod details.
+   cci:pod:update                     Update a pod.
+   cci:pod:exec                       Run commands in a pod.
+   cci:pod:getLog                     Query pod logs.
+   cci:configmap:create               Create a ConfigMap.
+   cci:configmap:delete               Delete a ConfigMap.
+   cci:configmap:list                 List ConfigMaps.
+   cci:configmap:get                  Query ConfigMap details.
+   cci:configmap:update               Update a ConfigMap.
+   cci:secret:create                  Create a secret.
+   cci:secret:delete                  Delete a secret.
+   cci:secret:list                    List secrets.
+   cci:secret:get                     Query secret details.
+   cci:secret:update                  Update a secret.
+   cci:service:create                 Create a Service.
+   cci:service:delete                 Delete a Service.
+   cci:service:list                   List Services.
+   cci:service:get                    Query Service details.
+   cci:service:update                 Update a Service.
+   cci:deployment:create              Create a Deployment.
+   cci:deployment:delete              Delete a Deployment.
+   cci:deployment:list                List Deployments.
+   cci:deployment:get                 Query Deployment details.
+   cci:deployment:update              Update a Deployment.
+   cci:horizontalpodautoscaler:create Create an HPA policy.
+   cci:horizontalpodautoscaler:delete Delete an HPA policy.
+   cci:horizontalpodautoscaler:list   List HPA policies.
+   cci:horizontalpodautoscaler:get    Query HPA policy details.
+   cci:horizontalpodautoscaler:update Update an HPA policy.
+   cci:persistentvolume:create        Create a PV.
+   cci:persistentvolume:delete        Delete a PV.
+   cci:persistentvolume:list          List PVs.
+   cci:persistentvolume:get           Query PV details.
+   cci:persistentvolume:update        Update a PV.
+   cci:persistentvolumeclaim:create   Create a PVC.
+   cci:persistentvolumeclaim:delete   Delete a PVC.
+   cci:persistentvolumeclaim:list     List PVCs.
+   cci:persistentvolumeclaim:get      Query PVC details.
+   cci:persistentvolumeclaim:update   Update a PVC.
+   cci:storageclass:list              List storage classes.
+   cci:imagesnapshot:create           Create an image snapshot.
+   cci:imagesnapshot:delete           Delete an image snapshot.
+   cci:imagesnapshot:list             List image snapshots.
+   cci:imagesnapshot:get              Query image snapshot details.
+   ================================== =============================
