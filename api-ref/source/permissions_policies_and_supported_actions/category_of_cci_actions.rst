@@ -10,115 +10,172 @@ Category of CCI Actions
 .. table:: **Table 1** Namespace management actions
 
    +----------------------+---------------------------------------+----------------------+-------------+--------------------+
-   | Permissions          | API                                   | Action               | IAM Project | Enterprise Project |
+   | Permission           | API                                   | Action               | IAM Project | Enterprise Project |
    +======================+=======================================+======================+=============+====================+
-   | Creating a Namespace | POST /apis/cci/v2/namespaces          | CCI:namespace:create | Y           | Y                  |
+   | Creating a namespace | POST /apis/cci/v2/namespaces          | CCI:namespace:create | Y           | Y                  |
    +----------------------+---------------------------------------+----------------------+-------------+--------------------+
-   | Reading a Namespace  | GET /apis/cci/v2/namespaces/{name}    | CCI:namespace:get    | Y           | Y                  |
+   | Querying a namespace | GET /apis/cci/v2/namespaces/{name}    | CCI:namespace:get    | Y           | Y                  |
    +----------------------+---------------------------------------+----------------------+-------------+--------------------+
-   | Listing Namespaces   | GET /apis/cci/v2/namespaces           | CCI:namespace:list   | Y           | Y                  |
+   | Listing namespaces   | GET /apis/cci/v2/namespaces           | CCI:namespace:list   | Y           | Y                  |
    +----------------------+---------------------------------------+----------------------+-------------+--------------------+
-   | Deleting a Namespace | DELETE /apis/cci/v2/namespaces/{name} | CCI:namespace:delete | Y           | Y                  |
+   | Deleting a namespace | DELETE /apis/cci/v2/namespaces/{name} | CCI:namespace:delete | Y           | Y                  |
    +----------------------+---------------------------------------+----------------------+-------------+--------------------+
+
+.. _cci_02_0083__table1030954163518:
+
+.. table:: **Table 2** Network management actions
+
+   +---------------------------------+---------------------------------------------------------+-------------------------------+-------------+--------------------+
+   | Permission                      | API                                                     | Action                        | IAM Project | Enterprise Project |
+   +=================================+=========================================================+===============================+=============+====================+
+   | Listing networks in a namespace | GET /apis/yangtse/v2/namespaces/{namespace}/networks    | CCI:network:List              | Y           | Y                  |
+   +---------------------------------+---------------------------------------------------------+-------------------------------+-------------+--------------------+
+   | Creating a network              | POST /apis/yangtse/v2/namespaces/{namespace}/networks   | -  CCI:network:Create         | Y           | Y                  |
+   |                                 |                                                         | -  vpc:vpcs:create            |             |                    |
+   |                                 |                                                         | -  vpc:ports:create           |             |                    |
+   |                                 |                                                         | -  vpc:vpcs:get               |             |                    |
+   |                                 |                                                         | -  vpc:subnets:get            |             |                    |
+   |                                 |                                                         | -  vpc:publicIps:get          |             |                    |
+   |                                 |                                                         | -  vpc:bandwidths:get         |             |                    |
+   |                                 |                                                         | -  vpc:ports:get              |             |                    |
+   |                                 |                                                         | -  vpc:peerings:get           |             |                    |
+   |                                 |                                                         | -  vpc:quotas:list            |             |                    |
+   |                                 |                                                         | -  vpc:privateIps:get         |             |                    |
+   |                                 |                                                         | -  vpc:securityGroups:get     |             |                    |
+   |                                 |                                                         | -  vpc:securityGroupRules:get |             |                    |
+   |                                 |                                                         | -  vpc:networks:get           |             |                    |
+   |                                 |                                                         | -  vpc:routers:get            |             |                    |
+   |                                 |                                                         | -  vpc:floatingIps:get        |             |                    |
+   |                                 |                                                         | -  vpc:firewallRules:get      |             |                    |
+   +---------------------------------+---------------------------------------------------------+-------------------------------+-------------+--------------------+
+   | Replacing a network             | PUT                                                     | -  CCI:network:Update         | Y           | Y                  |
+   |                                 |                                                         | -  vpc:vpcs:update            |             |                    |
+   |                                 | /apis/yangtse/v2/namespaces/{namespace}/networks/{name} | -  vpc:ports:update           |             |                    |
+   +---------------------------------+---------------------------------------------------------+-------------------------------+-------------+--------------------+
 
 .. _cci_02_0083__table529334703410:
 
-.. table:: **Table 2** Pod management actions
+.. table:: **Table 3** Pod management actions
 
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Permissions                                  | API                                                     | Action                          | IAM Project | Enterprise Project |
-   +==============================================+=========================================================+=================================+=============+====================+
-   | Creating a Pod                               | POST /apis/cci/v2/namespaces/{namespace}/pods           | CCI:namespaceSubResource:Create | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Reading a Pod                                | GET /apis/cci/v2/namespaces/{namespace}/pods/{name}     | CCI:namespaceSubResource:Get    | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Reading All Pods Under a Specified Namespace | GET /apis/cci/v2/namespaces/{namespace}/pods            | CCI:namespaceSubResource:List   | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Reading Pod Logs                             | GET /apis/cci/v2/namespaces/{namespace}/pods/{name}/log | CCI:namespaceSubResource:Get    | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Listing All Pods of a User                   | GET /apis/cci/v2/pods                                   | cci:namespaceSubResource:List   | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Replacing a Pod                              | PUT /apis/cci/v2/namespaces/{namespace}/pods/{name}     | CCI:namespaceSubResource:Update | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Updating a Pod                               | PATCH /apis/cci/v2/namespaces/{namespace}/pods/{name}   | CCI:namespaceSubResource:Update | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Deleting a Pod                               | DELETE /apis/cci/v2/namespaces/{namespace}/pods/{name}  | CCI:namespaceSubResource:Delete | Y           | Y                  |
-   +----------------------------------------------+---------------------------------------------------------+---------------------------------+-------------+--------------------+
+   +---------------------------------+-----------------------------------------------------------+---------------------------------------+-------------+--------------------+
+   | Permission                      | API                                                       | Action                                | IAM Project | Enterprise Project |
+   +=================================+===========================================================+=======================================+=============+====================+
+   | Listing pods in a namespace     | GET /apis/cci/v2/namespaces/{namespace}/pods              | CCI:namespaceSubResource:List         | Y           | Y                  |
+   +---------------------------------+-----------------------------------------------------------+---------------------------------------+-------------+--------------------+
+   | Creating a pod                  | POST /apis/cci/v2/namespaces/{namespace}/pods             | CCI:namespaceSubResource:Create       | Y           | Y                  |
+   +---------------------------------+-----------------------------------------------------------+---------------------------------------+-------------+--------------------+
+   | Deleting a pod                  | DELETE /apis/cci/v2/namespaces/{namespace}/pods/{name}    | CCI:namespaceSubResource:Delete       | Y           | Y                  |
+   +---------------------------------+-----------------------------------------------------------+---------------------------------------+-------------+--------------------+
+   | Querying a pod                  | GET /apis/cci/v2/namespaces/{namespace}/pods/{name}       | CCI:namespaceSubResource:Get          | Y           | Y                  |
+   +---------------------------------+-----------------------------------------------------------+---------------------------------------+-------------+--------------------+
+   | Running commands in a container | GET /apis/cci/v2/namespaces/{namespace}/pods/{name}/exec  | -  CCI:namespaceSubResource:CreateGet | Y           | Y                  |
+   |                                 |                                                           | -  CCI:namespaceSubResource:Create    |             |                    |
+   |                                 | POST /apis/cci/v2/namespaces/{namespace}/pods/{name}/exec |                                       |             |                    |
+   +---------------------------------+-----------------------------------------------------------+---------------------------------------+-------------+--------------------+
 
-.. _cci_02_0083__table19741529184014:
+.. _cci_02_0083__table143443429359:
 
-.. table:: **Table 3** Network management actions
+.. table:: **Table 4** Deployment
 
-   +---------------------+----------------------------------------------------------------+-------------------------------+-------------+--------------------+
-   | Permissions         | API                                                            | Action                        | IAM Project | Enterprise Project |
-   +=====================+================================================================+===============================+=============+====================+
-   | Creating a Network  | POST /apis/yangtse/v2/namespaces/{namespace}/networks          | -  CCI:network:Create         | Y           | Y                  |
-   |                     |                                                                | -  vpc:vpcs:create            |             |                    |
-   |                     |                                                                | -  vpc:ports:create           |             |                    |
-   |                     |                                                                | -  vpc:vpcs:get               |             |                    |
-   |                     |                                                                | -  vpc:subnets:get            |             |                    |
-   |                     |                                                                | -  vpc:publicIps:get          |             |                    |
-   |                     |                                                                | -  vpc:bandwidths:get         |             |                    |
-   |                     |                                                                | -  vpc:ports:get              |             |                    |
-   |                     |                                                                | -  vpc:peerings:get           |             |                    |
-   |                     |                                                                | -  vpc:quotas:list            |             |                    |
-   |                     |                                                                | -  vpc:privateIps:get         |             |                    |
-   |                     |                                                                | -  vpc:securityGroups:get     |             |                    |
-   |                     |                                                                | -  vpc:securityGroupRules:get |             |                    |
-   |                     |                                                                | -  vpc:networks:get           |             |                    |
-   |                     |                                                                | -  vpc:routers:get            |             |                    |
-   |                     |                                                                | -  vpc:floatingIps:get        |             |                    |
-   |                     |                                                                | -  vpc:firewallRules:get      |             |                    |
-   +---------------------+----------------------------------------------------------------+-------------------------------+-------------+--------------------+
-   | Reading a Network   | GET /apis/yangtse/v2/namespaces/{namespace}/networks/{name}    | CCI:network:Get               | Y           | Y                  |
-   +---------------------+----------------------------------------------------------------+-------------------------------+-------------+--------------------+
-   | Listing Networks    | GET /apis/yangtse/v2/namespaces/{namespace}/networks           | CCI:network:List              | Y           | Y                  |
-   +---------------------+----------------------------------------------------------------+-------------------------------+-------------+--------------------+
-   | Deleting a Network  | DELETE /apis/yangtse/v2/namespaces/{namespace}/networks/{name} | -  CCI:network:Delete         | Y           | Y                  |
-   |                     |                                                                | -  vpc:vpcs:delete            |             |                    |
-   |                     |                                                                | -  vpc:ports:delete           |             |                    |
-   +---------------------+----------------------------------------------------------------+-------------------------------+-------------+--------------------+
-   | Replacing a network | PUT                                                            | -  CCI:network:Update         | Y           | Y                  |
-   |                     |                                                                | -  vpc:vpcs:update            |             |                    |
-   |                     | /apis/yangtse/v2/namespaces/{namespace}/network                | -  vpc:ports:update           |             |                    |
-   +---------------------+----------------------------------------------------------------+-------------------------------+-------------+--------------------+
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Permission                         | API                                                           | Action                          | IAM Project | Enterprise Project |
+   +====================================+===============================================================+=================================+=============+====================+
+   | Listing Deployments in a namespace | GET /apis/cci/v2/namespaces/{namespace}/deployments           | CCI:namespaceSubResource:List   | Y           | Y                  |
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Creating a Deployment              | POST /apis/cci/v2/namespaces/{namespace}/deployments          | CCI:namespaceSubResource:Create | Y           | Y                  |
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Deleting a Deployment              | DELETE /apis/cci/v2/namespaces/{namespace}/deployments/{name} | CCI:namespaceSubResource:Delete | Y           | Y                  |
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Querying a Deployment              | GET /apis/cci/v2/namespaces/{namespace}/deployments/{name}    | CCI:namespaceSubResource:Get    | Y           | Y                  |
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Updating a Deployment              | PATCH /apis/cci/v2/namespaces/{namespace}/deployments/{name}  | CCI:namespaceSubResource:Update | Y           | Y                  |
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Replacing a Deployment             | PUT /apis/cci/v2/namespaces/{namespace}/deployments/{name}    | CCI:namespaceSubResource:Update | Y           | Y                  |
+   +------------------------------------+---------------------------------------------------------------+---------------------------------+-------------+--------------------+
 
-.. _cci_02_0083__table833064864119:
+.. _cci_02_0083__table43561539526:
 
-.. table:: **Table 4** ConfigMap management actions
+.. table:: **Table 5** ReplicaSet
 
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Permissions           | API                                                          | Action                          | IAM Project | Enterprise Project |
-   +=======================+==============================================================+=================================+=============+====================+
-   | Creating a ConfigMap  | POST /apis/cci/v2/namespaces/{namespace}/configmaps          | CCI:namespaceSubResource:Create | Y           | Y                  |
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Reading a ConfigMap   | GET /apis/cci/v2/namespaces/{namespace}/configmaps/{name}    | CCI:namespaceSubResource:Get    | Y           | Y                  |
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Listing ConfigMaps    | GET /apis/cci/v2/namespaces/{namespace}/configmaps           | CCI:namespaceSubResource:List   | Y           | Y                  |
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Replacing a ConfigMap | PUT /apis/cci/v2/namespaces/{namespace}/configmaps/{name}    | CCI:namespaceSubResource:Update | Y           | Y                  |
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Updating a ConfigMap  | PATCH /apis/cci/v2/namespaces/{namespace}/configmaps/{name}  | CCI:namespaceSubResource:Update | Y           | Y                  |
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Deleting a ConfigMap  | DELETE /apis/cci/v2/namespaces/{namespace}/configmaps/{name} | CCI:namespaceSubResource:Delete | Y           | Y                  |
-   +-----------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   +------------------------------------+-----------------------------------------------------+-------------------------------+-------------+--------------------+
+   | Permission                         | API                                                 | Action                        | IAM Project | Enterprise Project |
+   +====================================+=====================================================+===============================+=============+====================+
+   | Listing ReplicaSets in a namespace | GET /apis/cci/v2/namespaces/{namespace}/replicasets | CCI:namespaceSubResource:List | Y           | Y                  |
+   +------------------------------------+-----------------------------------------------------+-------------------------------+-------------+--------------------+
 
-.. _cci_02_0083__table16668191964212:
+.. _cci_02_0083__table18967205317382:
 
-.. table:: **Table 5** Secret management actions
+.. table:: **Table 6** Service
 
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Permissions         | API                                                       | Action                          | IAM Project | Enterprise Project |
-   +=====================+===========================================================+=================================+=============+====================+
-   | Creating a Secret   | POST /apis/cci/v2/namespaces/{namespace}/secrets          | CCI:namespaceSubResource:Create | Y           | Y                  |
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Querying a secret   | GET /apis/cci/v2/namespaces/{namespace}/secrets/{name}    | CCI:namespaceSubResource:Get    | Y           | Y                  |
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Listing all secrets | GET /apis/cci/v2/namespaces/{namespace}/secrets/{name}    | CCI:namespaceSubResource:List   | Y           | Y                  |
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Replacing a Secret  | PUT /apis/cci/v2/namespaces/{namespace}/secrets/{name}    | CCI:namespaceSubResource:Update | Y           | Y                  |
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Updating a Secret   | PATCH /apis/cci/v2/namespaces/{namespace}/secrets/{name}  | CCI:namespaceSubResource:Update | Y           | Y                  |
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
-   | Deleting a Secret   | DELETE /apis/cci/v2/namespaces/{namespace}/secrets/{name} | CCI:namespaceSubResource:Delete | Y           | Y                  |
-   +---------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+   +---------------------------------+------------------------------------------------------------+------------------------------------+-------------+--------------------+
+   | Permission                      | API                                                        | Action                             | IAM Project | Enterprise Project |
+   +=================================+============================================================+====================================+=============+====================+
+   | Listing Services in a namespace | GET /apis/cci/v2/namespaces/{namespace}/services           | CCI:namespaceSubResource:List      | Y           | Y                  |
+   +---------------------------------+------------------------------------------------------------+------------------------------------+-------------+--------------------+
+   | Creating a Service              | POST /apis/cci/v2/namespaces/{namespace}/services          | -  CCI:namespaceSubResource:Create | Y           | Y                  |
+   |                                 |                                                            | -  elb:loadbalancers:create        |             |                    |
+   +---------------------------------+------------------------------------------------------------+------------------------------------+-------------+--------------------+
+   | Deleting a Service              | DELETE /apis/cci/v2/namespaces/{namespace}/services/{name} | CCI:namespaceSubResource:Delete    | Y           | Y                  |
+   +---------------------------------+------------------------------------------------------------+------------------------------------+-------------+--------------------+
+   | Replacing a Service             | PUT /apis/cci/v2/namespaces/{namespace}/services/{name}    | CCI:namespaceSubResource:Update    | Y           | Y                  |
+   +---------------------------------+------------------------------------------------------------+------------------------------------+-------------+--------------------+
+
+.. _cci_02_0083__table6471103605814:
+
+.. table:: **Table 7** ConfigMap management actions
+
+   +-----------------------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Permission                        | API                                                          | Action                          | IAM Project | Enterprise Project |
+   +===================================+==============================================================+=================================+=============+====================+
+   | Listing ConfigMaps in a namespace | GET /apis/cci/v2/namespaces/{namespace}/configmaps           | CCI:namespaceSubResource:List   | Y           | Y                  |
+   +-----------------------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Creating a ConfigMap              | POST /apis/cci/v2/namespaces/{namespace}/configmaps          | CCI:namespaceSubResource:Create | Y           | Y                  |
+   +-----------------------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Deleting a ConfigMap              | DELETE /apis/cci/v2/namespaces/{namespace}/configmaps/{name} | CCI:namespaceSubResource:Delete | Y           | Y                  |
+   +-----------------------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Replacing a ConfigMap             | PUT /apis/cci/v2/namespaces/{namespace}/configmaps/{name}    | CCI:namespaceSubResource:Update | Y           | Y                  |
+   +-----------------------------------+--------------------------------------------------------------+---------------------------------+-------------+--------------------+
+
+.. _cci_02_0083__table8474173616588:
+
+.. table:: **Table 8** Secret management actions
+
+   +--------------------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Permission                     | API                                                       | Action                          | IAM Project | Enterprise Project |
+   +================================+===========================================================+=================================+=============+====================+
+   | Listing secrets in a namespace | GET /apis/cci/v2/namespaces/{namespace}/secrets           | CCI:namespaceSubResource:List   | Y           | Y                  |
+   +--------------------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Creating a secret              | POST /apis/cci/v2/namespaces/{namespace}/secrets          | CCI:namespaceSubResource:Create | Y           | Y                  |
+   +--------------------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Deleting a secret              | DELETE /apis/cci/v2/namespaces/{namespace}/secrets/{name} | CCI:namespaceSubResource:Delete | Y           | Y                  |
+   +--------------------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Querying a secret              | GET /apis/cci/v2/namespaces/{namespace}/secrets/{name}    | CCI:namespaceSubResource:Get    | Y           | Y                  |
+   +--------------------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Replacing a secret             | PUT /apis/cci/v2/namespaces/{namespace}/secrets/{name}    | CCI:namespaceSubResource:Update | Y           | Y                  |
+   +--------------------------------+-----------------------------------------------------------+---------------------------------+-------------+--------------------+
+
+.. _cci_02_0083__table168391959191513:
+
+.. table:: **Table 9** HorizontalPodAutoscaler
+
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Permission                                      | API                                                                        | Action                          | IAM Project | Enterprise Project |
+   +=================================================+============================================================================+=================================+=============+====================+
+   | Listing HorizontalPodAutoscalers in a namespace | GET /apis/cci/v2/namespaces/{namespace}/horizontalpodautoscalers           | CCI:namespaceSubResource:List   | Y           | Y                  |
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Creating a HorizontalPodAutoscaler              | POST /apis/cci/v2/namespaces/{namespace}/horizontalpodautoscalers          | CCI:namespaceSubResource:Create | Y           | Y                  |
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Deleting a HorizontalPodAutoscaler              | DELETE /apis/cci/v2/namespaces/{namespace}/horizontalpodautoscalers/{name} | CCI:namespaceSubResource:Delete | Y           | Y                  |
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Querying a HorizontalPodAutoscaler              | GET /apis/cci/v2/namespaces/{namespace}/                                   | CCI:namespaceSubResource:Get    | Y           | Y                  |
+   |                                                 |                                                                            |                                 |             |                    |
+   |                                                 | horizontalpodautoscalers/{name}                                            |                                 |             |                    |
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Updating a HorizontalPodAutoscaler              | PATCH                                                                      | CCI:namespaceSubResource:Update | Y           | Y                  |
+   |                                                 |                                                                            |                                 |             |                    |
+   |                                                 | /apis/cci/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}        |                                 |             |                    |
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
+   | Replacing a HorizontalPodAutoscaler             | PUT                                                                        | CCI:namespaceSubResource:Update | Y           | Y                  |
+   |                                                 |                                                                            |                                 |             |                    |
+   |                                                 | /apis/cci/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}        |                                 |             |                    |
+   +-------------------------------------------------+----------------------------------------------------------------------------+---------------------------------+-------------+--------------------+
